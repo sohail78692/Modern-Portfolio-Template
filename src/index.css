@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: #1a202c;
+  transition: all 0.3s ease;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+:root.dark body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f1f5f9;
+}
+
+/* Static gradient background - better performance */
+.gradient-bg {
+  background: linear-gradient(-45deg, #14b8a6 0%, #06b6d4 25%, #0ea5e9 50%, #3b82f6 100%);
+}
+
+.dark .gradient-bg {
+  background: linear-gradient(-45deg, #134e4a 0%, #164e63 25%, #1e3a8a 50%, #1e293b 100%);
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Static gradient text - better performance */
+.gradient-text {
+  background: linear-gradient(90deg, #14b8a6 0%, #06b6d4 50%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effect on hover */
+.glow-on-hover {
+  transition: all 0.3s ease;
+}
+
+.glow-on-hover:hover {
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.6), 0 0 40px rgba(20, 184, 166, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Card with 3D effect */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.card-3d:hover {
+  transform: rotateY(5deg) rotateX(5deg) scale(1.02);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.section-padding {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 640px) {
+  .section-padding {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-left: 3rem;
+    padding-right: 3rem;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  .section-padding {
+    padding-left: 4rem;
+    padding-right: 4rem;
+    padding-top: 10rem;
+    padding-bottom: 10rem;
+  }
+}
+
+.container-custom {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  .container-custom {
+    max-width: 120rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  .container-custom {
+    max-width: 160rem;
+  }
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Smooth scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #14b8a6 0%, #06b6d4 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #06b6d4 0%, #14b8a6 100%);
+}
+
+/* Shimmer loading effect */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -200%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: shimmer 2.5s infinite;
+}
+
+/* Modern Animated Gradient Background */
+.modern-gradient-bg {
+  position: relative;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  overflow: hidden;
+}
+
+.dark .modern-gradient-bg {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* Animated gradient orbs */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+@keyframes float-slower {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-30px, 30px) scale(1.15);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-40px, 30px) scale(1.2);
+  }
+  66% {
+    transform: translate(20px, -20px) scale(0.95);
+  }
+}
+
+.orb-1 {
+  animation: float-slow 20s ease-in-out infinite;
+}
+
+.orb-2 {
+  animation: float-slower 25s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  animation: float-reverse 30s ease-in-out infinite;
+  animation-delay: -10s;
+}
+
+/* Mesh gradient effect */
+.mesh-gradient {
+  background:
+    radial-gradient(at 40% 20%, hsla(180, 100%, 70%, 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsla(200, 100%, 70%, 0.12) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(190, 100%, 70%, 0.10) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, hsla(210, 100%, 70%, 0.13) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(220, 100%, 70%, 0.11) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, hsla(230, 100%, 70%, 0.14) 0px, transparent 50%);
+}
+
+.dark .mesh-gradient {
+  background:
+    radial-gradient(at 40% 20%, hsla(180, 100%, 50%, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsla(200, 100%, 50%, 0.06) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(190, 100%, 50%, 0.05) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, hsla(210, 100%, 50%, 0.07) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(220, 100%, 50%, 0.06) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, hsla(230, 100%, 50%, 0.08) 0px, transparent 50%);
+}
